@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+$ink: #0f0e0c;
+$accent: #c8441a;
+$accent-light: #f0d5cc;
+$muted: #8a8680;
+$border: #d8d4cc;
+$paper: #f5f2ec;
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+// ── Layout ─────────────────────────────────────────────────
+.app-layout {
+  min-height: 100vh;
+  background: $paper;
+  display: flex;
+  flex-direction: column;
+  font-family: 'DM Mono', monospace;
+}
+
+// ── Topbar ─────────────────────────────────────────────────
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1.5px solid $ink;
+  box-shadow: 0 2px 0 rgba($ink, 0.04);
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+// ── Brand ──────────────────────────────────────────────────
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+
+  &:hover .brand-logo {
+    background: $accent;
+  }
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  background: $ink;
+  color: #fff;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $ink;
+  font-weight: 500;
+}
+
+// ── Breadcrumb nav ─────────────────────────────────────────
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-sep {
+  color: $border;
+  font-size: 0.7rem;
+  user-select: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
+  text-decoration: none;
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid transparent;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+  position: relative;
+  white-space: nowrap;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: $ink;
+    border-color: $border;
+  }
+
+  &.active {
+    color: $ink;
+    border-color: $ink;
+    background: $paper;
+    box-shadow: 2px 2px 0 $ink;
+  }
+}
+
+.nav-badge {
+  background: $accent;
+  color: #fff;
+  font-size: 0.5rem;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  animation: pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+// ── User area ──────────────────────────────────────────────
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-size: 0.65rem;
+  color: $muted;
+  letter-spacing: 0.06em;
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  background: $ink;
+  color: #fff;
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: $accent;
+  }
+}
+
+// ── Main ───────────────────────────────────────────────────
+.app-main {
+  flex: 1;
+}
+
+// ── Footer ─────────────────────────────────────────────────
+.app-footer {
+  border-top: 1px solid $border;
+  padding: 1rem 2rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: $muted;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+}

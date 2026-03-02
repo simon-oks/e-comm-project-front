@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+}
+
+// ── Variables ──────────────────────────────────────────────
+$ink: #0f0e0c;
+$paper: #f5f2ec;
+$accent: #c8441a;
+$accent-light: #f0d5cc;
+$muted: #8a8680;
+$border: #d8d4cc;
+$field-bg: #faf8f4;
+
+// ── Card ───────────────────────────────────────────────────
+.card {
+  background: #fff;
+  border: 1.5px solid $ink;
+  max-width: 560px;
+  width: 100%;
+  margin-top: 5vh;
+  box-shadow: 6px 6px 0 $ink;
+  animation: slideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Header ─────────────────────────────────────────────────
+.card-header {
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: 1.5px solid $ink;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $accent;
+  background: $accent-light;
+  border: 1px solid $accent;
+  padding: 3px 10px;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.4rem;
+  color: $ink;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+
+  em {
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+// ── Body ───────────────────────────────────────────────────
+.card-body {
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+// ── Fields ─────────────────────────────────────────────────
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.08 + $i * 0.05}s;
+    }
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $muted;
+  font-weight: 500;
+
+  .required {
+    color: $accent;
+    font-size: 0.8rem;
+  }
+}
+
+// ── Input wrapper ──────────────────────────────────────────
+.input-wrap {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $muted;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  transition: color 0.2s;
+
+  &.textarea-icon {
+    top: 0.85rem;
+    transform: none;
+  }
+}
+
+.input-wrap:focus-within .input-icon {
+  color: $accent;
+}
+
+input,
+textarea {
+  width: 100%;
+  background: $field-bg;
+  border: 1.5px solid $border;
+  padding: 0.75rem 0.9rem 0.75rem 2.6rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+  color: $ink;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+  appearance: none;
+  border-radius: 0;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: lighten($muted, 15%);
+  }
+
+  &:focus {
+    border-color: $ink;
+    background: #fff;
+    box-shadow: 3px 3px 0 $ink;
+  }
+
+  &.error {
+    border-color: $accent;
+    background: #fff8f6;
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+.error-msg {
+  font-size: 0.65rem;
+  color: $accent;
+  letter-spacing: 0.06em;
+}
+
+// ── Success banner ─────────────────────────────────────────
+.success-banner {
+  background: #1a3a1a;
+  color: #a8e6a8;
+  padding: 0.75rem 2.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-top: 1.5px solid #1a3a1a;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeUp 0.3s ease both;
+}
+
+// ── Footer ─────────────────────────────────────────────────
+.card-footer {
+  padding: 1.5rem 2.5rem 2rem;
+  border-top: 1.5px solid $border;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.btn-reset {
+  background: none;
+  border: 1.5px solid $border;
+  padding: 0.7rem 1.4rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+  border-radius: 0;
+
+  &:hover {
+    border-color: $ink;
+    color: $ink;
+  }
+}
+
+.btn-submit {
+  background: $ink;
+  border: 1.5px solid $ink;
+  padding: 0.7rem 2rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    transform 0.1s;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  min-width: 160px;
+
+  &:hover:not(:disabled) {
+    box-shadow: 3px 3px 0 $accent;
+    transform: translate(-1px, -1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(0);
+    box-shadow: none;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .btn-text {
+    transition: opacity 0.2s;
+    &.hidden {
+      opacity: 0;
+    }
+  }
+
+  .btn-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    &.visible {
+      opacity: 1;
+    }
+  }
+}
+
+// ── Spinner ────────────────────────────────────────────────
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-switch {
+  padding: 1rem 2.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: $muted;
+  border-top: 1px dashed $border;
+}
+
+.switch-link {
+  color: $accent;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+  margin-left: 0.3rem;
+
+  &:hover {
+    border-color: $accent;
+  }
+}

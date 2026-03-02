@@ -1,0 +1,271 @@
+<div class="order">
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <div class="order-header">
+    <!-- <div class="tag">CRM · Commande</div> -->
+    <h1>Passer la <em>commande</em></h1>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CONFIRMATION SUCCESS
+  ═══════════════════════════════════════════════════════ -->
+  <div class="success-screen" *ngIf="isConfirmed">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </div>
+    <h2>Commande confirmée !</h2>
+    <p>
+      Votre commande <strong>{{ confirmedReference }}</strong> a bien été enregistrée.<br />Vous
+      recevrez une confirmation par e-mail à <strong>{{ customerEmail }}</strong
+      >.
+    </p>
+    <a routerLink="/shop" class="btn-shop-again">Retour à la boutique</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       FORMULAIRE + RÉCAPITULATIF
+  ═══════════════════════════════════════════════════════ -->
+  <div class="order-body" *ngIf="!isConfirmed">
+    <div class="order-main">
+      <!-- ── Bloc gauche ───────────────────────────────── -->
+      <div class="order-left">
+        <!-- Récapitulatif produits -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+              </svg>
+              Récapitulatif
+            </span>
+            <span class="panel-badge">{{ itemCount }} article{{ itemCount > 1 ? 's' : '' }}</span>
+          </div>
+
+          <div class="recap-list">
+            <div class="recap-item" *ngFor="let item of cartItems">
+              <div class="recap-img">
+                <img
+                  [src]="getImageUrl(item.imageId)"
+                  [alt]="item.name"
+                  loading="lazy"
+                  (error)="$any($event.target).src = 'assets/placeholder.png'"
+                />
+              </div>
+              <div class="recap-info">
+                <span class="recap-name">{{ item.name }}</span>
+                <span class="recap-cat">{{ item.category }}</span>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" (click)="decrement(item)" [disabled]="item.quantity <= 1">
+                  −
+                </button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <button class="qty-btn" (click)="increment(item)">+</button>
+              </div>
+              <span class="recap-price"> {{ item.price * item.quantity }} FCFA </span>
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div class="recap-total">
+            <span>Total</span>
+            <strong>{{ total }} FCFA</strong>
+          </div>
+        </section>
+      </div>
+
+      <!-- ── Bloc droit : formulaire ───────────────────── -->
+      <div class="order-right">
+        <form [formGroup]="orderForm" (ngSubmit)="onConfirm()" novalidate>
+          <!-- Adresse de livraison -->
+          <section class="panel">
+            <div class="panel-header">
+              <span class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                Adresse de livraison
+              </span>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label>Adresse <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <textarea
+                    formControlName="address"
+                    rows="3"
+                    placeholder="12 rue de la Paix&#10;75001 Paris, France"
+                    [class.error]="isFieldInvalid('address')"
+                  ></textarea>
+                </div>
+                <span class="error-msg" *ngIf="isFieldInvalid('address')"
+                  >L'adresse est requise.</span
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- Mode de paiement -->
+          <section class="panel">
+            <div class="panel-header">
+              <span class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                  <line x1="1" y1="10" x2="23" y2="10" />
+                </svg>
+                Mode de paiement
+              </span>
+            </div>
+            <div class="panel-body">
+              <div class="payment-options">
+                <label
+                  *ngFor="let pm of PAYMENT_METHODS"
+                  class="payment-option"
+                  [class.active]="orderForm.get('paymentMethod')?.value === pm.value"
+                >
+                  <input type="radio" formControlName="paymentMethod" [value]="pm.value" />
+                  <span class="radio-mark"></span>
+                  {{ pm.label }}
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Notes -->
+          <section class="panel">
+            <div class="panel-header">
+              <span class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z" />
+                </svg>
+                Notes
+              </span>
+              <span class="panel-optional">Optionnel</span>
+            </div>
+            <div class="panel-body">
+              <div class="input-wrap">
+                <textarea
+                  formControlName="notes"
+                  rows="2"
+                  placeholder="Instructions particulières pour la livraison…"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Actions -->
+          <div class="order-actions">
+            <a routerLink="/cart" class="btn-back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              Retour au panier
+            </a>
+            <button type="button" class="btn-cancel" (click)="onCancel()">Annuler</button>
+            <button type="submit" class="btn-confirm" [disabled]="isSubmitting">
+              <span [class.hidden]="isSubmitting">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Confirmer la commande
+              </span>
+              <span class="btn-loading" [class.visible]="isSubmitting">
+                <span class="spinner"></span>
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         HISTORIQUE DES COMMANDES
+    ═══════════════════════════════════════════════════ -->
+    <section class="history">
+      <div class="history-header">
+        <div class="panel-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          Historique des commandes
+        </div>
+        <span class="panel-badge"
+          >{{ pastOrders.length }} commande{{ pastOrders.length > 1 ? 's' : '' }}</span
+        >
+      </div>
+
+      <div class="history-empty" *ngIf="pastOrders.length === 0">
+        Aucune commande passée pour le moment.
+      </div>
+
+      <div class="history-list" *ngIf="pastOrders.length > 0">
+        <div
+          class="history-row"
+          *ngFor="let order of pastOrders"
+          [class.expanded]="expandedOrderId === order.id"
+        >
+          <!-- Row summary -->
+          <div class="history-summary" (click)="toggleOrder(order.id)">
+            <div class="history-ref">
+              <span class="ref-code">{{ order.reference }}</span>
+              <span class="ref-date">{{ order.date | date: 'dd MMM yyyy' : '' : 'fr' }}</span>
+            </div>
+            <div class="history-meta">
+              <span class="history-items"
+                >{{ order.items.length }} article{{ order.items.length > 1 ? 's' : '' }}</span
+              >
+              <span class="history-total">{{ order.total }} FCFA</span>
+              <span class="status-badge" [attr.data-status]="order.status">
+                {{ getStatusLabel(order.status) }}
+              </span>
+              <svg
+                class="chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Row detail -->
+          <div class="history-detail" *ngIf="expandedOrderId === order.id">
+            <div class="history-detail-inner">
+              <div class="detail-address">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                {{ order.address }}
+              </div>
+              <div class="detail-items">
+                <div class="detail-item" *ngFor="let item of order.items">
+                  <div class="recap-img small">
+                    <img
+                      [src]="getImageUrl(item.imageId)"
+                      [alt]="item.name"
+                      loading="lazy"
+                      (error)="$any($event.target).src = 'assets/placeholder.png'"
+                    />
+                  </div>
+                  <span class="detail-name">{{ item.name }}</span>
+                  <span class="detail-qty">× {{ item.quantity }}</span>
+                  <span class="detail-price">{{ item.price * item.quantity }} FCFA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

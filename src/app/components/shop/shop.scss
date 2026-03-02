@@ -1,0 +1,549 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+:host {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  background: #f5f2ec;
+  min-height: 100vh;
+}
+
+// ── Variables ──────────────────────────────────────────────
+$ink: #0f0e0c;
+$accent: #c8441a;
+$accent-light: #f0d5cc;
+$muted: #8a8680;
+$border: #d8d4cc;
+$field-bg: #faf8f4;
+
+// ── Shop wrapper ───────────────────────────────────────────
+.shop {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+// ── Header ─────────────────────────────────────────────────
+.shop-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1.5px solid $ink;
+  padding-bottom: 1.5rem;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.title-block {
+  flex-shrink: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $accent;
+  background: $accent-light;
+  border: 1px solid $accent;
+  padding: 3px 10px;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.8rem;
+  color: $ink;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+
+  em {
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+// ── Search ─────────────────────────────────────────────────
+.search-wrap {
+  position: relative;
+  width: 320px;
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    width: 100%;
+  }
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: $muted;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.search-wrap:focus-within .search-icon {
+  color: $accent;
+}
+
+.search-input {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid $border;
+  padding: 0.7rem 2.4rem 0.7rem 2.6rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  color: $ink;
+  outline: none;
+  border-radius: 0;
+  appearance: none;
+  box-shadow: 3px 3px 0 transparent;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: lighten($muted, 18%);
+  }
+
+  &:focus {
+    border-color: $ink;
+    box-shadow: 3px 3px 0 $ink;
+  }
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  color: $muted;
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+  &:hover {
+    color: $ink;
+  }
+}
+
+// ── Category filters ───────────────────────────────────────
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: none;
+  border: 1.5px solid $border;
+  padding: 0.35rem 0.9rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  &:hover {
+    border-color: $ink;
+    color: $ink;
+  }
+
+  &.active {
+    background: $ink;
+    border-color: $ink;
+    color: #fff;
+
+    .filter-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+  }
+}
+
+.filter-count {
+  font-size: 0.6rem;
+  background: $accent-light;
+  color: $accent;
+  padding: 1px 5px;
+  border-radius: 20px;
+}
+
+// ── Product grid ───────────────────────────────────────────
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+// ── Product card ───────────────────────────────────────────
+.product-card {
+  background: #fff;
+  border: 1.5px solid $border;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 4px 0 transparent;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  &:hover {
+    border-color: $ink;
+    box-shadow: 4px 4px 0 $ink;
+    transform: translate(-2px, -2px);
+  }
+}
+
+@for $i from 1 through 12 {
+  .product-card:nth-child(#{$i}) {
+    animation-delay: #{($i - 1) * 0.05}s;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Card image ─────────────────────────────────────────────
+.card-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: $field-bg;
+  border-bottom: 1.5px solid $border;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+  }
+
+  .product-card:hover & img {
+    transform: scale(1.04);
+  }
+}
+
+.category-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: $ink;
+  color: #fff;
+  padding: 3px 8px;
+  font-weight: 500;
+}
+
+// ── Card body ──────────────────────────────────────────────
+.card-body {
+  padding: 1.1rem 1.2rem 0.8rem;
+  flex: 1;
+}
+
+.product-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: $ink;
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.product-desc {
+  font-size: 0.75rem;
+  color: $muted;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── Card footer ────────────────────────────────────────────
+.card-footer {
+  padding: 0.9rem 1.2rem;
+  border-top: 1.5px solid $border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.product-price {
+  font-size: 1rem;
+  font-weight: 500;
+  color: $ink;
+  letter-spacing: -0.01em;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.btn-detail {
+  background: none;
+  border: 1.5px solid $border;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: $muted;
+  flex-shrink: 0;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+  padding: 0;
+  border-radius: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+  &:hover {
+    border-color: $ink;
+    color: $ink;
+  }
+}
+
+.btn-cart {
+  background: $ink;
+  border: 1.5px solid $ink;
+  padding: 0 0.9rem;
+  height: 34px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  border-radius: 0;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  &:hover:not(.added) {
+    background: $accent;
+    border-color: $accent;
+  }
+
+  &.added {
+    background: #1a3a1a;
+    border-color: #1a3a1a;
+  }
+}
+
+// ── Loading skeletons ──────────────────────────────────────
+.loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.skeleton-card {
+  background: #fff;
+  border: 1.5px solid $border;
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+// ── Empty state ────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  svg {
+    width: 48px;
+    height: 48px;
+    color: $border;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: $muted;
+    letter-spacing: 0.04em;
+  }
+}
+
+.btn-reset-filter {
+  background: none;
+  border: 1.5px solid $ink;
+  padding: 0.6rem 1.4rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $ink;
+  cursor: pointer;
+  border-radius: 0;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  &:hover {
+    background: $ink;
+    color: #fff;
+  }
+}
+
+// ── Results count ──────────────────────────────────────────
+.results-count {
+  margin-top: 2rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
+  text-align: right;
+}
+
+// ── Header right ───────────────────────────────────────────
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    width: 100%;
+  }
+}
+
+// ── Cart button ────────────────────────────────────────────
+.cart-btn {
+  position: relative;
+  background: #fff;
+  border: 1.5px solid $border;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: $muted;
+  flex-shrink: 0;
+  border-radius: 0;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    border-color: $ink;
+    color: $ink;
+    box-shadow: 3px 3px 0 $ink;
+  }
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: $accent;
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 500;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #f5f2ec;
+  border-radius: 20px;
+  animation: pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,583 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+:host {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  background: #f5f2ec;
+  min-height: 100vh;
+}
+
+// ── Variables ──────────────────────────────────────────────
+$ink: #0f0e0c;
+$accent: #c8441a;
+$accent-light: #f0d5cc;
+$muted: #8a8680;
+$border: #d8d4cc;
+$field-bg: #faf8f4;
+
+// ── Wrapper ────────────────────────────────────────────────
+.cart {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+// ── Header ─────────────────────────────────────────────────
+.cart-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1.5px solid $ink;
+  animation: slideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $accent;
+  background: $accent-light;
+  border: 1px solid $accent;
+  padding: 3px 10px;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.8rem;
+  color: $ink;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+
+  em {
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+// ── Greeting ───────────────────────────────────────────────
+.greeting {
+  margin-bottom: 2rem;
+  animation: slideIn 0.5s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.greeting-inner {
+  background: #fff;
+  border: 1.5px solid $border;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  box-shadow: 4px 4px 0 $ink;
+}
+
+.greeting-avatar {
+  width: 44px;
+  height: 44px;
+  background: $ink;
+  color: #fff;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+
+.greeting-name {
+  font-size: 0.82rem;
+  color: $ink;
+  margin-bottom: 0.2rem;
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.greeting-sub {
+  font-size: 0.73rem;
+  color: $muted;
+  line-height: 1.5;
+}
+
+.highlight {
+  color: $accent;
+  font-weight: 500;
+}
+
+// ── Table wrapper ──────────────────────────────────────────
+.table-wrap {
+  background: #fff;
+  border: 1.5px solid $ink;
+  box-shadow: 4px 4px 0 $ink;
+  overflow-x: auto;
+  animation: slideIn 0.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+// ── Table ──────────────────────────────────────────────────
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+
+  thead tr {
+    background: $field-bg;
+    border-bottom: 1.5px solid $ink;
+  }
+
+  th {
+    padding: 0.75rem 1rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $muted;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+
+    &.col-check {
+      width: 48px;
+      text-align: center;
+    }
+    &.col-qty {
+      text-align: center;
+    }
+    &.col-price {
+      text-align: right;
+    }
+    &.col-total {
+      text-align: right;
+    }
+    &.col-date {
+      white-space: nowrap;
+    }
+    &.col-action {
+      width: 110px;
+    }
+  }
+
+  td {
+    padding: 0.9rem 1rem;
+    font-size: 0.78rem;
+    color: $ink;
+    border-bottom: 1px solid $border;
+    vertical-align: middle;
+
+    &.col-check {
+      text-align: center;
+    }
+    &.col-price {
+      text-align: right;
+      color: $muted;
+    }
+    &.col-total {
+      text-align: right;
+    }
+    &.col-date {
+      color: $muted;
+      white-space: nowrap;
+      font-size: 0.72rem;
+    }
+  }
+}
+
+// ── Row states ─────────────────────────────────────────────
+.cart-row {
+  transition: background 0.15s;
+
+  &:last-child td {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: $field-bg;
+  }
+
+  &.selected {
+    background: lighten($accent-light, 4%);
+
+    &:hover {
+      background: $accent-light;
+    }
+  }
+}
+
+// ── Checkbox ───────────────────────────────────────────────
+.checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+
+  input[type='checkbox'] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .checkmark {
+      background: $ink;
+      border-color: $ink;
+
+      &::after {
+        opacity: 1;
+      }
+    }
+
+    &:indeterminate + .checkmark {
+      background: $ink;
+      border-color: $ink;
+
+      &::after {
+        opacity: 1;
+        top: 50%;
+        left: 50%;
+        width: 8px;
+        height: 2px;
+        border: none;
+        background: #fff;
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+    }
+  }
+}
+
+.checkmark {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid $border;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  flex-shrink: 0;
+
+  &::after {
+    content: '';
+    width: 9px;
+    height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translateY(-1px);
+    opacity: 0;
+    transition: opacity 0.15s;
+    position: relative;
+    top: -1px;
+  }
+}
+
+// ── Product cell ───────────────────────────────────────────
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.product-img {
+  width: 56px;
+  height: 56px;
+  border: 1px solid $border;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: $field-bg;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.product-name {
+  font-size: 0.82rem;
+  color: $ink;
+  font-weight: 500;
+}
+
+.product-category {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+// ── Quantity control ───────────────────────────────────────
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid $border;
+  overflow: hidden;
+}
+
+.qty-btn {
+  background: $field-bg;
+  border: none;
+  width: 28px;
+  height: 28px;
+  font-size: 1rem;
+  color: $ink;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  font-family: 'DM Mono', monospace;
+  padding: 0;
+
+  &:hover:not(:disabled) {
+    background: $ink;
+    color: #fff;
+  }
+  &:disabled {
+    color: $border;
+    cursor: not-allowed;
+    background: transparent;
+  }
+}
+
+.qty-value {
+  width: 32px;
+  text-align: center;
+  font-size: 0.8rem;
+  border-left: 1px solid $border;
+  border-right: 1px solid $border;
+  height: 28px;
+  line-height: 28px;
+  color: $ink;
+}
+
+// ── Remove button ──────────────────────────────────────────
+.btn-remove {
+  background: none;
+  border: 1.5px solid $border;
+  padding: 0.35rem 0.7rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $muted;
+  cursor: pointer;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s;
+  white-space: nowrap;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  &:hover {
+    background: #3a1a1a;
+    border-color: #3a1a1a;
+    color: #e8a8a8;
+  }
+}
+
+// ── Footer ─────────────────────────────────────────────────
+.cart-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: slideIn 0.5s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+}
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-remove-selected {
+  background: none;
+  border: 1.5px solid $border;
+  padding: 0.6rem 1rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $muted;
+  cursor: pointer;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+  &:hover {
+    background: #3a1a1a;
+    border-color: #3a1a1a;
+    color: #e8a8a8;
+  }
+}
+
+// ── Selected subtotal ──────────────────────────────────────
+.selected-total {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border-right: 1px solid $border;
+}
+
+.selected-total-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.selected-total-value {
+  font-size: 0.88rem;
+  color: $ink;
+  font-weight: 500;
+}
+
+// ── Back button ────────────────────────────────────────────
+.btn-back,
+.btn-back-empty {
+  background: none;
+  border: 1.5px solid $ink;
+  padding: 0.7rem 1.3rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $ink;
+  cursor: pointer;
+  border-radius: 0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+  &:hover {
+    background: $ink;
+    color: #fff;
+  }
+}
+
+// ── Order button ───────────────────────────────────────────
+.btn-order {
+  background: $ink;
+  border: 1.5px solid $ink;
+  padding: 0.7rem 1.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition:
+    box-shadow 0.2s,
+    transform 0.1s;
+
+  &:hover:not(.disabled) {
+    box-shadow: 3px 3px 0 $accent;
+    transform: translate(-1px, -1px);
+  }
+
+  &:active:not(.disabled) {
+    transform: translate(0);
+    box-shadow: none;
+  }
+
+  &.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.order-badge {
+  background: $accent;
+  color: #fff;
+  font-size: 0.6rem;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  animation: pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+// ── Empty state ────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  svg {
+    width: 52px;
+    height: 52px;
+    color: $border;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: $muted;
+    letter-spacing: 0.04em;
+  }
+}
