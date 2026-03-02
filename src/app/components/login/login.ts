@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { CustomerLoginRequest } from '../../dtos/customer.model';
+import { CustomerService } from '../../services/customer-service/customer-service';
 
 @Component({
   selector: 'app-login',
@@ -16,13 +17,15 @@ export class Login {
   isError = false;
   showPassword = false;
 
+  private customerService = inject(CustomerService);
+
   constructor(
     private fb: FormBuilder,
     private router: Router,
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(4)]],
     });
   }
 
@@ -58,9 +61,17 @@ export class Login {
 
     setTimeout(() => {
       this.isLoading = false;
-      this.router.navigate(['/app', 'shop']);
-      // Simuler une erreur pour la démo — remplacer par la vraie logique
-      // this.isError = true;
+      this.customerService.login(credentials).subscribe({
+        next: (response) => {
+          console.log('Login successful:', response);
+          this.router.navigate(['/app', 'shop']);
+          localStorage.setItem('customer', JSON.stringify(response));
+        },
+        error: (error) => {
+          console.error('Login failed:', error);
+          this.isError = true;
+        },
+      });
     }, 1200);
   }
 }
